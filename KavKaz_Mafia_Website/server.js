@@ -72,18 +72,44 @@ app.get('/auth/discord/callback', async (req, res) => {
         redirect_uri: CALLBACK_URL
       })
     });
-    const token = await tokenResponse.json();
-    if (!tokenResponse.ok || !token.access_token) return res.status(401).send('Discord-Token konnte nicht bestätigt werden.');
+    // Read response bodies as text first: Discord/proxy error pages can be HTML,
+    // and response.json() would hide the useful HTTP status behind a SyntaxError.
+    async function readDiscordJson(response, step) {
+      const contentType = response.headers.get('content-type') || 'unknown';
+      const body = await response.text();
+      let data;
+      try {
+        data = JSON.parse(body);
+      } catch {
+        console.error(`[Discord OAuth] ${step}: non-JSON response`, {
+          status: response.status,
+          contentType,
+          url: response.url,
+          preview: body.slice(0, 240).replace(/[\r\n\t]+/g, ' ')
+        });
+        throw new Error(`Discord ${step} returned non-JSON (HTTP ${response.status}, ${contentType}).`);
+      }
+      if (!response.ok) {
+        console.error(`[Discord OAuth] ${step}: HTTP error`, { status: response.status, data });
+      }
+      return data;
+    }
+
+    const token = await readDiscordJson(tokenResponse, 'token exchange');
+    if (!tokenResponse.ok || !token.access_token) {
+      console.error('[Discord OAuth] Token exchange rejected:', { status: tokenResponse.status, error: token.error, description: token.error_description });
+      return res.status(401).send('Discord-Token konnte nicht bestätigt werden. Bitte OAuth2-Einstellungen prüfen.');
+    }
     const userResponse = await fetch('https://discord.com/api/users/@me', {
       headers: { Authorization: `Bearer ${token.access_token}` }
     });
-    const user = await userResponse.json();
+    const user = await readDiscordJson(userResponse, 'user profile');
     if (!userResponse.ok || !user.id) return res.status(401).send('Discord-Profil konnte nicht geladen werden.');
     req.session.discordUser = { id: user.id, username: user.global_name || user.username };
     res.redirect('/#home');
   } catch (error) {
-    console.error(error);
-    res.status(500).send('Interner Fehler bei der Discord-Anmeldung.');
+    console.error('[Discord OAuth] Callback failed:', error?.message || error);
+    res.status(500).send('Interner Fehler bei der Discord-Anmeldung. Bitte Render-Logs prüfen.');
   }
 });
 
