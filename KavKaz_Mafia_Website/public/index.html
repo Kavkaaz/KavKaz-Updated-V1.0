@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b"><title>KAVKAZ MAFIA — FiveM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+:root{--red:#a30d20;--red2:#e21d35;--ink:#08080a;--panel:rgba(13,13,16,.76);--line:rgba(255,255,255,.13);--silver:#e7e5e5;--muted:#aaa5a7}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070709;color:#f5f2f2;font-family:Manrope,Arial,sans-serif}
+body{overflow:hidden;background-image:linear-gradient(90deg,rgba(4,4,6,.86),rgba(4,4,6,.66) 50%,rgba(4,4,6,.86)),linear-gradient(0deg,rgba(5,5,7,.82),rgba(5,5,7,.3)),url('assets/los-santos-red.png');background-size:cover;background-position:center;background-attachment:fixed}
+body:after{content:"";position:fixed;inset:0;z-index:-1;backdrop-filter:blur(3px);pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 10%,rgba(0,0,0,.4) 100%)}
+button,a{font:inherit}button{cursor:pointer}
+.topbar{height:78px;position:fixed;z-index:20;inset:0 0 auto;background:rgba(5,5,7,.72);backdrop-filter:blur(22px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,58px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white;min-width:170px}.brand img{height:48px;width:48px;object-fit:cover;object-position:center 55%;border-radius:50%;border:1px solid #8e1726;box-shadow:0 0 22px #a30d2044}.brand span{font:800 17px Cinzel;letter-spacing:.18em}.brand small{display:block;color:#b9aeb1;font:9px Manrope;letter-spacing:.28em;margin-top:3px}
+nav{display:flex;gap:5px;align-items:center}nav button{background:transparent;border:1px solid transparent;color:#c9c4c6;padding:11px 15px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transition:.25s}nav button:hover,nav button.active{color:#fff;border-color:#922032;background:#8e10201c;box-shadow:inset 0 -2px var(--red2)}
+.navright{display:flex;align-items:center;gap:10px}.discord,.login{border:1px solid #922032;background:linear-gradient(135deg,#9d1024,#5d0b17);color:#fff;padding:11px 15px;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:.25s}.discord:hover,.login:hover{filter:brightness(1.25);transform:translateY(-2px)}.discord{background:transparent;border-color:#ffffff30}.discord svg{vertical-align:middle;margin-right:6px}
+main{height:100vh;padding:78px 0 90px;position:relative}.view{height:100%;overflow:auto;display:none;padding:clamp(28px,5vh,58px) clamp(18px,7vw,100px) 48px;animation:enter .55s cubic-bezier(.2,.8,.2,1) both}.view.active{display:block}.view::-webkit-scrollbar{width:5px}.view::-webkit-scrollbar-thumb{background:#801323;border-radius:8px}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.99);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hero{height:100%;min-height:500px;display:grid;place-items:center;text-align:center;padding:0 10px}.hero-content{max-width:900px}.hero-logo{width:min(360px,68vw);height:min(360px,68vw);max-height:37vh;object-fit:cover;object-position:center 50%;border-radius:50%;border:1px solid #b51a2d;box-shadow:0 0 0 10px #ffffff08,0 0 85px #9d102455;mask-image:radial-gradient(circle,#000 58%,transparent 73%);margin-bottom:8px}
+.eyebrow{color:#d18b93;font-size:10px;letter-spacing:.48em;text-transform:uppercase}.hero h1{font:900 clamp(42px,8vw,92px)/1 Cinzel;margin:4px 0 10px;letter-spacing:.12em;text-shadow:0 8px 40px #000}.hero h1 span{color:#c51b30}.hero p{max-width:590px;margin:18px auto 28px;color:#c4bec0;font-size:13px;line-height:2}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{border:1px solid #a8172b;background:linear-gradient(135deg,#a51126,#5b0b17);color:#fff;padding:13px 20px;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:800}.btn.ghost{background:#08080a88;border-color:#ffffff40}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #a30d203b}
+.panel{max-width:1100px;margin:0 auto;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 25px 90px #0008;padding:clamp(22px,4vw,48px);position:relative}.panel:before{content:"";position:absolute;inset:9px;border:1px solid #ffffff0b;pointer-events:none}
+.heading{text-align:center;margin:0 0 36px}.heading small{color:#ce7984;letter-spacing:.4em;font-size:9px;text-transform:uppercase}.heading h2{font:700 clamp(26px,4vw,42px) Cinzel;margin:10px 0}.heading p{color:var(--muted);font-size:12px;line-height:1.9;max-width:650px;margin:auto}.redline{height:2px;width:80px;background:linear-gradient(90deg,transparent,var(--red2),transparent);margin:18px auto}
+.story{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}.story p{font-size:13px;line-height:2.1;color:#c7c1c3}.quote{padding:28px;border-left:2px solid var(--red2);background:linear-gradient(130deg,#8e10201c,#ffffff06);font:600 19px/1.7 Cinzel}.quote small{display:block;color:#d47b86;font:9px Manrope;letter-spacing:.3em;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.member{display:flex;align-items:center;gap:16px;padding:19px;background:#09090bc4;border:1px solid var(--line);transition:.25s}.member:hover{border-color:#a51b2c;transform:translateY(-3px)}.avatar{width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(145deg,#64101d,#171114);border:1px solid #a51b2c;color:#f1dadd;font:700 17px Cinzel}.member strong{display:block;font:600 14px Cinzel}.member small{display:block;color:#b77a82;font-size:9px;letter-spacing:.2em;margin-top:6px;text-transform:uppercase}
+.ranks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rank{padding:17px;background:#09090bd4;border:1px solid var(--line);display:flex;align-items:center;gahttps://discord.gg/PSeAxJenJp:13px}.rank b{font:700 22px Cinzel;color:#c51b30}.rank span{font:600 11px Cinzel;letter-spacing:.06em}.rank small{display:block;color:#8e8588;font:9px Manrope;margin-top:4px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.value{padding:22px;text-align:center;background:#09090bd4;border:1px solid var(--line)}.value b{font:600 15px Cinzel}.value p{color:#aaa;font-size:11px;line-height:1.8}
+.bottomplayer{height:90px;position:fixed;z-index:25;inset:auto 0 0;background:rgba(5,5,7,.88);backdrop-filter:blur(25px);border-top:1px solid #ffffff20;display:grid;grid-template-columns:minmax(180px,1fr) minmax(240px,1.3fr) minmax(160px,1fr);align-items:center;gap:20px;padding:10px clamp(14px,4vw,55px)}
+.trackinfo{display:flex;align-items:center;gap:12px;min-width:0}.cover{width:52px;height:52px;object-fit:cover;object-position:center 55%;border:1px solid #a51b2c}.trackinfo strong{display:block;font:600 11px Cinzel;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trackinfo small{display:block;color:#a49a9d;font-size:9px;margin-top:5px;letter-spacing:.12em}
+.controls{display:flex;align-items:center;justify-content:center;gap:16px}.control{border:0;background:transparent;color:#eee;font-size:17px}.control.play{width:38px;height:38px;border-radius:50%;background:#a51025;color:#fff;font-size:15px}.tracknum{color:#8f8588;font-size:9px;letter-spacing:.15em}
+.progressrow{display:flex;align-items:center;gap:8px;color:#8d8588;font-size:9px}.progress{height:3px;background:#383034;flex:1;cursor:pointer;position:relative}.progress i{display:block;height:100%;width:0;background:#d21b32;pointer-events:none}.volume{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#aaa}.volume input{width:78px;accent-color:#c71930}.queue{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}.queue button{border:1px solid #ffffff24;background:#ffffff08;color:#aaa;padding:7px 9px;font-size:9px;max-width:135px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.queue button.selected{border-color:#a51b2c;color:#fff;background:#a51b2c30}
+.admin-panel{max-width:780px;margin:25px auto 0;padding:24px;background:#08080ae0;border:1px solid #a51b2c;display:none}.admin-panel.show{display:block}.admin-panel h3{font:600 18px Cinzel}.admin-panel input{background:#151519;border:1px solid #ffffff30;color:white;padding:10px;width:100%;margin:6px 0 12px}.admin-panel button{background:#951326;border:0;color:white;padding:10px 14px;font-size:10px;letter-spacing:.1em}
+footer{color:#81777a;text-align:center;font-size:9px;letter-spacing:.22em;padding:16px}
+@media(max-width:850px){.topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:10px 14px;gap:8px}.brand{min-width:auto}.brand span{font-size:13px}nav{order:3;width:100%;justify-content:center;overflow-x:auto}nav button{padding:8px;font-size:9px}.navright{margin-left:auto}.discord{padding:9px}.login{display:none}main{padding-top:112px}.bottomplayer{height:auto;min-height:110px;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px}.trackinfo{grid-column:1}.controls{grid-column:2}.progressrow{grid-column:1/3;grid-row:2}.queue{display:none}.volume{display:none}.view{padding:25px 14px 35px}.story{grid-template-columns:1fr}.ranks{grid-template-columns:repeat(2,1fr)}.values{grid-template-columns:1fr}.hero{min-height:430px}.hero-logo{max-height:28vh}}
+@media(max-width:480px){.brand img{height:38px;width:38px}.brand span{font-size:11px}.discord{font-size:8px;padding:8px}.grid{grid-template-columns:1fr}.ranks{grid-template-columns:1fr 1fr}.rank{padding:12px;gap:8px}.rank span{font-size:9px}.bottomplayer{grid-template-columns:1fr auto}.trackinfo strong{max-width:160px}.controls{gap:9px}}
+
+/* KAVKAZ VISUAL REFINEMENT */
+:root{--red:#bd142b;--red2:#ff304b;--silver:#f4eff0;--muted:#b9afb2}
+html{scroll-behavior:smooth} body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.brand img,.hero-logo{object-fit:contain;border-radius:12px;mask-image:none;filter:drop-shadow(0 0 22px #b71935aa)}
+.hero-logo{width:min(310px,60vw);height:min(310px,60vw);padding:10px;background:radial-gradient(circle,#ffffff0c,transparent 70%);border:0;box-shadow:none}
+.brand img{border-radius:9px;background:#100b0e;padding:3px}
+.hero h1,.heading h2,.member strong,.rank span,.value b{letter-spacing:.035em;text-shadow:0 2px 18px #0009}
+.view{animation:enter .42s cubic-bezier(.22,.75,.22,1) both;will-change:opacity,transform;overscroll-behavior:contain}
+nav button,.btn,.discord,.login,.member,.rank,.value,.control,.queue button{transition:transform .28s ease,background .28s ease,border-color .28s ease,box-shadow .28s ease}
+.btn,.login{box-shadow:0 0 22px #bd142b22}.btn:hover,.login:hover,.discord:hover{box-shadow:0 0 28px #ff304b55}
+.panel{border-color:#ffffff20;box-shadow:0 25px 90px #0009,0 0 40px #bd142b0b}
+.rank:hover,.value:hover{border-color:#d91d38;box-shadow:0 0 24px #bd142b2b;transform:translateY(-3px)}
+.bottomplayer{box-shadow:0 -12px 50px #0008}.control.play{box-shadow:0 0 20px #d21b3266}
+/* Collapsible live chat */
+.chat-launch{position:fixed;right:22px;bottom:112px;z-index:40;border:1px solid #ff304b88;background:linear-gradient(135deg,#a51126,#420811);color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;letter-spacing:.12em;font-size:10px;box-shadow:0 0 28px #bd142b55;cursor:pointer}
+.chatbox{position:fixed;z-index:39;right:22px;bottom:166px;width:min(360px,calc(100vw - 28px));height:430px;max-height:calc(100vh - 210px);display:flex;flex-direction:column;background:rgba(9,8,11,.94);border:1px solid #b91a32aa;box-shadow:0 20px 70px #000c,0 0 35px #bd142b22;backdrop-filter:blur(22px);border-radius:14px;overflow:hidden;transform:translateY(14px) scale(.98);opacity:0;pointer-events:none;transition:.28s cubic-bezier(.2,.8,.2,1)}
+.chatbox.open{transform:none;opacity:1;pointer-events:auto}.chathead{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-bottom:1px solid #ffffff18;font:700 13px Cinzel;letter-spacing:.1em}.chathead small{display:block;color:#ce7984;font:9px Manrope;letter-spacing:.18em;margin-top:4px}.chatclose{background:none;border:0;color:#eee;font-size:22px}.chatfeed{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}.chatmsg{padding:9px 11px;background:#ffffff09;border:1px solid #ffffff0d;border-radius:9px;animation:msgIn .25s ease both}.chatmsg strong{font:700 10px Cinzel;color:#f0a0aa}.chatmsg em{float:right;color:#81777a;font:9px Manrope;font-style:normal}.chatmsg p{margin:6px 0 0;color:#e3dcde;font-size:11px;line-height:1.55;overflow-wrap:anywhere}.chatfoot{padding:11px;border-top:1px solid #ffffff18;display:flex;gap:7px}.chatfoot input{min-width:0;flex:1;background:#171317;border:1px solid #ffffff22;border-radius:7px;padding:11px;color:white;font:11px Manrope}.chatfoot button{border:0;border-radius:7px;background:#a51126;color:white;padding:0 14px;font-weight:800}.chatnote{padding:0 12px 9px;color:#8f8588;font-size:9px}.role-pill{display:inline-block;margin-left:7px;padding:3px 6px;border:1px solid #b91a32;color:#e99aa4;border-radius:4px;font:8px Manrope;letter-spacing:.08em}.music-hint{position:fixed;left:50%;bottom:105px;transform:translateX(-50%);z-index:30;background:#130b0deF;border:1px solid #b91a32;color:#f5dfe2;padding:9px 14px;border-radius:999px;font-size:10px;box-shadow:0 0 25px #bd142b33;white-space:nowrap}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.admin-role-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:15px}.admin-role-form input{min-width:0;background:#151519;border:1px solid #ffffff30;color:white;padding:10px}.admin-role-form button{background:#951326;border:0;color:white;padding:10px 14px}
+@media(max-width:650px){.chat-launch{bottom:128px;right:12px}.chatbox{right:12px;bottom:178px}.music-hint{bottom:120px;font-size:9px}.admin-role-form{grid-template-columns:1fr}.hero-logo{max-height:25vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-view="home"><img src="assets/kavkaz-logo.webp" alt="KavKaz Logo"><span>KAVKAZ<small>MAFIA · FIVEM</small></span></a>
+  <nav aria-label="Hauptnavigation">
+    <button class="active" data-view="home">Startseite</button><button data-view="story">Geschichte</button><button data-view="members">Mitglieder</button><button data-view="ranks">Ränge</button><button data-view="values">Kodex</button>
+  </nav>
+  <div class="navright">
+    <a class="discord" href="https://discord.gg/PSeAxJenJ" target="_blank" rel="noopener" aria-label="KavKaz Discord">◈ Discord</a>
+    <a class="login" id="loginLink" href="/auth/discord">Discord Login</a>
+  </div>
+</header>
+<main>
+<section class="view active" id="home"><div class="hero"><div class="hero-content">
+  <div class="eyebrow">Eine Familie · Eine Ehre · Ein Name</div>
+  <img class="hero-logo" src="assets/kavkaz-logo.webp" alt="Offizielles KavKaz Mafia Logo">
+  <h1>KAVKAZ <span>MAFIA</span></h1>
+  <div class="eyebrow">Tschetschenisch inspiriert · Los Santos</div>
+  <p>Respekt wird nicht verlangt. Er wird verdient. Willkommen bei KavKaz — einer FiveM-Familie, geprägt von Zusammenhalt, Loyalität und dem Stolz ihrer kaukasischen Wurzeln.</p>
+  <div class="actions"><button class="btn" data-go="story">Unsere Geschichte</button><a class="btn ghost" href="https://discord.gg/PSeAxJenJ" target="_blank" rel="noopener">Zum offiziellen Discord</a></div>
+</div></div></section>
+<section class="view" id="story"><div class="panel"><div class="heading"><small>Unsere Herkunft</small><h2>Die Geschichte von KavKaz</h2><div class="redline"></div><p>Eine fiktive FiveM-Rollenspiel-Familie mit tschetschenisch-kaukasischer Inspiration.</p></div>
+<div class="story"><div><p>KavKaz steht in Los Santos für eine Gemeinschaft, die ihre Herkunft und ihren Namen mit Stolz trägt. Inspiriert von der Kultur des Kaukasus und dem starken Zusammenhalt tschetschenischer Familien, baut die Gruppe ihre Identität auf Respekt, Loyalität und gegenseitiger Verantwortung auf.</p><p>Gegründet wurde KavKaz von <strong>James Carillo</strong> und <strong>Jonas Fase</strong>. Gemeinsam geben sie der Familie Richtung und Charakter. Jeder, der den Namen trägt, repräsentiert die Gemeinschaft — innerhalb und außerhalb der Stadt.</p><p>Dies ist die Geschichte im Rahmen unseres FiveM-Rollenspiels. Sie steht für Zusammenhalt und Charakter, nicht für reale kriminelle Organisationen.</p></div><div class="quote">„Ein Name ist schnell ausgesprochen. Ihn mit Ehre zu tragen, ist eine Entscheidung.“<small>— KAVKAZ · FAMILIENKODEX</small></div></div></div></section>
+<section class="view" id="members"><div class="panel"><div class="heading"><small>Die Familie</small><h2>Gründer & Mitglieder</h2><div class="redline"></div><p>Die Menschen hinter dem Namen KavKaz.</p></div>
+<h3 style="font:600 14px Cinzel;margin:0 0 14px;color:#d58b94">Gründer</h3><div class="grid" style="margin-bottom:28px"><div class="member"><div class="avatar">JC</div><div><strong>James Carillo</strong><small>Gründer</small></div></div><div class="member"><div class="avatar">JF</div><div><strong>Jonas Fase</strong><small>Gründer</small></div></div></div>
+<h3 style="font:600 14px Cinzel;margin:0 0 14px;color:#d58b94">Mitglieder</h3><div class="grid"><div class="member"><div class="avatar">JC</div><div><strong>Jan Carillo</strong><small>Mitglied</small></div></div><div class="member"><div class="avatar">GA</div><div><strong>Gustav Ackermann</strong><small>Mitglied</small></div></div></div></div></section>
+<section class="view" id="ranks"><div class="panel"><div class="heading"><small>Hierarchie</small><h2>Die zwölf Ränge</h2><div class="redline"></div><p>Rang 12 ist die höchste Position, Rang 1 die Einstiegsstufe. Die Titel sind frei anpassbare RP-Ränge.</p></div><div class="ranks">
+<div class="rank"><b>12</b><div><span>Oberhaupt</span><small>Höchste Führung</small></div></div>
+<div class="rank"><b>11</b><div><span>Stellvertretendes Oberhaupt</span><small>Vertretung</small></div></div>
+<div class="rank"><b>10</b><div><span>Familienrat</span><small>Führungskreis</small></div></div>
+<div class="rank"><b>9</b><div><span>Consigliere</span><small>Beratung</small></div></div>
+<div class="rank"><b>8</b><div><span>Capo</span><small>Leitung</small></div></div>
+<div class="rank"><b>7</b><div><span>Underboss</span><small>Stellvertretende Leitung</small></div></div>
+<div class="rank"><b>6</b><div><span>Leutnant</span><small>Teamführung</small></div></div>
+<div class="rank"><b>5</b><div><span>Veteran</span><small>Erfahrenes Mitglied</small></div></div>
+<div class="rank"><b>4</b><div><span>Vollmitglied</span><small>Voll aufgenommen</small></div></div>
+<div class="rank"><b>3</b><div><span>Anwärter</span><small>Auf Probe</small></div></div>
+<div class="rank"><b>2</b><div><span>Rekrut</span><small>In Ausbildung</small></div></div>
+<div class="rank"><b>1</b><div><span>Interessent</span><small>Einstiegsstufe</small></div></div>
+</div></div></section>
+<section class="view" id="values"><div class="panel"><div class="heading"><small>Wofür wir stehen</small><h2>Der Familienkodex</h2><div class="redline"></div><p>Die Leitlinien unserer fiktiven FiveM-RP-Familie.</p></div><div class="values">
+<div class="value"><b>Loyalität</b><p>Wir stehen füreinander ein und halten als Gemeinschaft zusammen.</p></div>
+<div class="value"><b>Respekt</b><p>Jeder verdient einen respektvollen Umgang — unabhängig vom Rang.</p></div>
+<div class="value"><b>Ehre</b><p>Unser Verhalten soll dem Namen KavKaz gerecht werden.</p></div>
+</div></div></section>
+<section class="view" id="admin"><div class="panel"><div class="heading"><small>Nur für berechtigte Nutzer</small><h2>Admin Panel</h2><div class="redline"></div><p id="adminStatus">Prüfe Discord-Anmeldung …</p></div><div id="adminContent" class="admin-panel"><h3>Willkommen im KavKaz Adminbereich</h3><p style="color:#aaa;font-size:12px">Discord-Login erkannt. Hier können später Mitglieder, Ränge und News verwaltet werden. Die Rollen können hier per Discord-ID vergeben werden. Die Adminfreigabe bleibt serverseitig geschützt.</p><div class="admin-role-form"><input id="roleDiscordId" placeholder="Discord-Benutzer-ID"><input id="roleName" placeholder="Rolle, z. B. Capo"><button id="saveRole">Rolle vergeben</button></div><p id="roleStatus" style="color:#aaa;font-size:11px"></p></div></div></section>
+</main>
+<footer class="bottomplayer">
+  <div class="trackinfo"><img class="cover" src="assets/kavkaz-logo.webp" alt=""><div style="min-width:0"><strong id="trackTitle">Ric Flair Drip X Family Affair</strong><small id="trackArtist">KAVKAZ RADIO · TRACK 01</small></div></div>
+  <div><div class="controls"><button class="control" id="prev" aria-label="Vorheriger Song">|◀</button><button class="control play" id="play" aria-label="Abspielen">▶</button><button class="control" id="next" aria-label="Nächster Song">▶|</button><span class="tracknum" id="trackNumber">01 / 03</span></div><div class="progressrow"><span id="currentTime">0:00</span><div class="progress" id="progress"><i id="progressFill"></i></div><span id="duration">0:00</span></div></div>
+  <div><div class="queue" id="queue"><button class="selected" data-track="0">01 · Ric Flair Drip</button><button data-track="1">02 · The One That Got Away</button><button data-track="2">03 · Fälschung</button></div><div class="volume"><span>VOL</span><input id="volume" type="range" min="0" max="1" step=".01" value=".45"></div></div>
+</footer>
+
+<button class="chat-launch" id="chatToggle" aria-expanded="false">◈ FAMILIEN-CHAT</button>
+<aside class="chatbox" id="chatbox" aria-label="KavKaz Live-Chat"><div class="chathead"><div>FAMILIEN-CHAT<small>LIVE · KAVKAZ COMMUNITY</small></div><button class="chatclose" id="chatClose" aria-label="Chat schließen">×</button></div><div class="chatfeed" id="chatFeed"><div class="chatmsg"><strong>KAVKAZ SYSTEM</strong><p>Willkommen. Melde dich mit Discord an, um mitzuschreiben.</p></div></div><div class="chatfoot"><input id="chatInput" maxlength="400" placeholder="Nachricht schreiben …"><button id="chatSend">Senden</button></div><div class="chatnote">Beleidigungen werden automatisch teilweise zensiert. Bitte respektvoll bleiben.</div></aside>
+<div class="music-hint" id="musicHint">♫ Musik startet nach deinem ersten Klick auf der Seite</div>
+
+<audio id="audio" preload="metadata"></audio>
+<script>
+const views=[...document.querySelectorAll('.view')], navButtons=[...document.querySelectorAll('nav button')];
+function showView(id){views.forEach(v=>{v.classList.toggle('active',v.id===id)});navButtons.forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='admin')checkAdmin();document.querySelector('main').scrollTop=0}
+document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();showView(el.dataset.view)}));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>showView(el.dataset.go)));
+const tracks=[
+ {title:'Ric Flair Drip X Family Affair',file:'assets/track-01.mp3'},
+ {title:'The One That Got Away',file:'assets/track-02.mp3'},
+ {title:'Fälschung',file:'assets/track-03.mp3'}
+];
+const audio=document.getElementById('audio'), play=document.getElementById('play'), title=document.getElementById('trackTitle'), artist=document.getElementById('trackArtist'), number=document.getElementById('trackNumber'), fill=document.getElementById('progressFill'), current=document.getElementById('currentTime'), duration=document.getElementById('duration'), queue=[...document.querySelectorAll('[data-track]')];let index=0;
+function time(s){if(!Number.isFinite(s))return '0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function loadTrack(i,autoplay=false){index=(i+tracks.length)%tracks.length;audio.src=tracks[index].file;title.textContent=tracks[index].title;artist.textContent='KAVKAZ RADIO · TRACK '+String(index+1).padStart(2,'0');number.textContent=String(index+1).padStart(2,'0')+' / 03';queue.forEach((b,j)=>b.classList.toggle('selected',j===index));if(autoplay)audio.play().then(()=>play.textContent='Ⅱ').catch(()=>play.textContent='▶');else play.textContent='▶'}
+play.addEventListener('click',()=>{if(audio.paused){if(!audio.src)loadTrack(index);audio.play().then(()=>play.textContent='Ⅱ').catch(()=>{});}else{audio.pause();play.textContent='▶'}});
+document.getElementById('prev').addEventListener('click',()=>loadTrack(index-1,true));document.getElementById('next').addEventListener('click',()=>loadTrack(index+1,true));queue.forEach(b=>b.addEventListener('click',()=>loadTrack(Number(b.dataset.track),true)));
+audio.addEventListener('ended',()=>loadTrack(index+1,true));audio.addEventListener('timeupdate',()=>{fill.style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%';current.textContent=time(audio.currentTime)});audio.addEventListener('loadedmetadata',()=>duration.textContent=time(audio.duration));audio.addEventListener('play',()=>play.textContent='Ⅱ');audio.addEventListener('pause',()=>play.textContent='▶');
+document.getElementById('progress').addEventListener('click',e=>{if(audio.duration){const r=e.currentTarget.getBoundingClientRect();audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration}});document.getElementById('volume').addEventListener('input',e=>audio.volume=Number(e.target.value));audio.volume=.45;loadTrack(0,false);checkAdmin();
+// Admin state is granted only by the server after Discord OAuth; never trust a URL flag or local storage.
+async function checkAdmin(){const status=document.getElementById('adminStatus'),content=document.getElementById('adminContent');try{const r=await fetch('/api/me',{credentials:'include'});if(!r.ok)throw new Error('not logged in');const me=await r.json();if(me.isAdmin){status.textContent='Angemeldet als '+me.username+' · Adminrechte bestätigt';content.classList.add('show');if(!document.getElementById('adminNav')){const b=document.createElement('button');b.id='adminNav';b.textContent='Admin';b.dataset.view='admin';b.addEventListener('click',()=>showView('admin'));document.querySelector('nav').appendChild(b)}}else{status.textContent='Du bist mit Discord angemeldet, hast aber keine Adminfreigabe.';content.classList.remove('show')}}catch(e){status.textContent='Bitte zuerst oben rechts über Discord anmelden. Adminzugriff wird nach der serverseitigen Freigabe angezeigt.';content.classList.remove('show')}}
+
+// Start music after the visitor's first deliberate interaction (autoplay with sound is browser-blocked).
+let musicUnlocked=false; const hint=document.getElementById('musicHint');
+async function unlockMusic(){if(musicUnlocked)return;musicUnlocked=true;try{if(!audio.src)loadTrack(0,false);await audio.play();play.textContent='Ⅱ';hint?.remove();}catch(e){musicUnlocked=false;}}
+document.addEventListener('pointerdown',unlockMusic,{once:true});document.addEventListener('keydown',unlockMusic,{once:true});
+// Collapsible chat with animated polling updates.
+const chatbox=document.getElementById('chatbox'),chatFeed=document.getElementById('chatFeed');let lastChatIds=new Set();
+function toggleChat(open){chatbox.classList.toggle('open',open);document.getElementById('chatToggle').setAttribute('aria-expanded',String(open));if(open)refreshChat();}
+document.getElementById('chatToggle').addEventListener('click',()=>toggleChat(!chatbox.classList.contains('open')));document.getElementById('chatClose').addEventListener('click',()=>toggleChat(false));
+function renderChat(items){for(const item of items){if(lastChatIds.has(item.id))continue;lastChatIds.add(item.id);const el=document.createElement('article');el.className='chatmsg';const head=document.createElement('strong');head.textContent=item.username;const role=document.createElement('span');role.className='role-pill';role.textContent=item.role||'Mitglied';const timeEl=document.createElement('em');timeEl.textContent=new Date(item.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});const body=document.createElement('p');body.textContent=item.message;head.append(role);el.append(head,timeEl,body);chatFeed.append(el);}while(chatFeed.children.length>60)chatFeed.firstChild.remove();chatFeed.scrollTop=chatFeed.scrollHeight;}
+async function refreshChat(){try{const r=await fetch('/api/chat');if(r.ok)renderChat(await r.json());}catch(e){}}
+async function sendChat(){const input=document.getElementById('chatInput'),message=input.value.trim();if(!message)return;try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({message})});const data=await r.json();if(!r.ok){alert(data.error||'Bitte mit Discord anmelden.');return;}input.value='';renderChat([data]);}catch(e){alert('Chat momentan nicht erreichbar.');}}
+document.getElementById('chatSend').addEventListener('click',sendChat);document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});setInterval(refreshChat,3500);
+document.getElementById('saveRole').addEventListener('click',async()=>{const discordId=document.getElementById('roleDiscordId').value.trim(),role=document.getElementById('roleName').value.trim(),status=document.getElementById('roleStatus');try{const r=await fetch('/api/admin/role',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({discordId,role})});const d=await r.json();status.textContent=r.ok?'Rolle gespeichert.':'Fehler: '+(d.error||'Unbekannt');}catch(e){status.textContent='Server nicht erreichbar.';}});
+
+</script>
+</body></html>
